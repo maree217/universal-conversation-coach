@@ -1,0 +1,44 @@
+{
+  "role": "Senior AI Architect - AI Transformation",
+  "company": "TechCorp Financial Services", 
+  "interviewer": {
+    "name": "Sarah Chen",
+    "title": "CTO",
+    "background": "Former Microsoft, risk-averse, ROI-focused"
+  },
+  "your_key_strengths": [
+    "3 successful Copilot implementations across finance/healthcare",
+    "Proven 40% efficiency improvements in document processing",
+    "Change management experience with 500+ person teams",
+    "Azure architecture expertise with compliance focus"
+  ],
+  "company_context": {
+    "industry": "Financial Services",
+    "size": "5000+ employees",
+    "challenges": [
+      "Legacy mainframe systems",
+      "Regulatory compliance (SOX, PCI)",
+      "Risk-averse culture",
+      "Manual document processing bottlenecks"
+    ],
+    "ai_maturity": "Early stage - pilot projects only"
+  },
+  "strategic_talking_points": [
+    "Phased AI adoption approach starting with low-risk wins",
+    "Compliance-first implementation strategy", 
+    "ROI demonstration through pilot metrics",
+    "Change management and training programs"
+  ],
+  "topics_to_avoid": [
+    "Aggressive transformation timelines",
+    "Mentioning costs before demonstrating value",
+    "Technical deep-dives without business context",
+    "Comparing to other companies' approaches"
+  ],
+  "coaching_focus": [
+    "Executive-level communication (business outcomes over features)",
+    "Risk mitigation and compliance emphasis",
+    "Specific metrics and proven results",
+    "Strategic vision balanced with practical implementation"
+  ]
+}

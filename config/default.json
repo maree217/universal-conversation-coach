@@ -1,0 +1,20 @@
+{
+  "teams": {
+    "url": "https://teams.microsoft.com"
+  },
+  "audio": {
+    "micDeviceName": "1",
+    "remoteDeviceName": "0", 
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "azure": {
+    "speech": {
+      "region": "YourAzureRegion"
+    },
+    "openai": {
+      "endpoint": "YourAzureOpenAIEndpoint",
+      "deployment": "YourDeploymentName"
+    }
+  }
+}

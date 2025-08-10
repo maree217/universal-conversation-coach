@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Coaching - Real-time Guidance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .status {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 14px;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4CAF50;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .panel {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .panel h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+        
+        .conversation-feed {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .transcript {
+            margin-bottom: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .transcript.user {
+            background: rgba(76, 175, 80, 0.2);
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .transcript.remote {
+            background: rgba(33, 150, 243, 0.2);
+            border-left: 4px solid #2196F3;
+        }
+        
+        .speaker-label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .guidance-panel {
+            flex: 2;
+            margin-bottom: 20px;
+        }
+        
+        .guidance-content {
+            background: rgba(255, 193, 7, 0.1);
+            border: 3px solid #FFC107;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 15px;
+            min-height: 200px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        
+        .conversation-panel {
+            flex: 1;
+            max-height: 300px;
+        }
+        
+        .guidance-content.empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.6);
+            font-style: italic;
+        }
+        
+        .guidance-text {
+            white-space: pre-line;
+            line-height: 1.6;
+        }
+        
+        .guidance-timestamp {
+            text-align: right;
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 10px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 Interview Coaching Dashboard</h1>
+        <div class="status">
+            <div class="status-item">
+                <div class="status-dot"></div>
+                <span>Microphone Active</span>
+            </div>
+            <div class="status-item">
+                <div class="status-dot"></div>
+                <span>Remote Audio Active</span>
+            </div>
+            <div class="status-item">
+                <div class="status-dot"></div>
+                <span>AI Coach Ready</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">        
+        <div class="panel guidance-panel">
+            <h2>🎯 Live Interview Coaching</h2>
+            <div class="guidance-content empty" id="guidance-content">
+                <div>Start your interview conversation to receive real-time coaching...</div>
+            </div>
+        </div>
+        
+        <div class="panel conversation-panel">
+            <h2>💬 Conversation History</h2>
+            <div class="conversation-feed" id="conversation-feed">
+                <div class="transcript user">
+                    <div class="speaker-label">You</div>
+                    <div>Waiting for conversation to start...</div>
+                </div>
+            </div>
+            <div class="stats">
+                <span>Exchanges: <span id="transcript-count">0</span></span>
+                <span>Session: <span id="session-duration">00:00</span></span>
+                <span>Context: <span id="context-status">TechCorp AI Architect</span></span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Mock data and real-time updates would be handled by WebSocket or HTTP polling
+        let transcriptCount = 0;
+        let sessionStart = Date.now();
+        
+        function updateSessionDuration() {
+            const elapsed = Math.floor((Date.now() - sessionStart) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            document.getElementById('session-duration').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        function addTranscript(speaker, text) {
+            const feed = document.getElementById('conversation-feed');
+            const transcript = document.createElement('div');
+            transcript.className = `transcript ${speaker}`;
+            transcript.innerHTML = `
+                <div class="speaker-label">${speaker === 'user' ? 'You' : 'Remote'}</div>
+                <div>${text}</div>
+            `;
+            feed.appendChild(transcript);
+            feed.scrollTop = feed.scrollHeight;
+            
+            transcriptCount++;
+            document.getElementById('transcript-count').textContent = transcriptCount;
+        }
+        
+        function updateGuidance(guidance, timestamp) {
+            const content = document.getElementById('guidance-content');
+            content.className = 'guidance-content';
+            content.innerHTML = `
+                <div class="guidance-text">${guidance}</div>
+                <div class="guidance-timestamp">${new Date(timestamp).toLocaleTimeString()}</div>
+            `;
+        }
+        
+        function updateContext(contextInfo) {
+            const contextStatus = document.getElementById('context-status');
+            if (contextStatus) {
+                contextStatus.textContent = contextInfo || 'AI Architect Interview';
+            }
+        }
+        
+        // Update session duration every second
+        setInterval(updateSessionDuration, 1000);
+        
+        // Connect to real-time updates via Server-Sent Events
+        const eventSource = new EventSource('/events');
+        
+        eventSource.onmessage = function(event) {
+            try {
+                const data = JSON.parse(event.data);
+                
+                switch(data.type) {
+                    case 'transcript':
+                        addTranscript(data.speaker, data.text);
+                        break;
+                    case 'guidance':
+                        updateGuidance(data.guidance, data.timestamp);
+                        break;
+                    case 'context':
+                        updateContext(data.context);
+                        break;
+                    case 'stats':
+                        // Update any additional stats if needed
+                        break;
+                    case 'connected':
+                        console.log('Connected to coaching dashboard backend');
+                        break;
+                }
+            } catch (e) {
+                console.error('Error parsing SSE data:', e);
+            }
+        };
+        
+        eventSource.onerror = function(event) {
+            console.error('SSE error:', event);
+        };
+        
+        console.log('Coaching Dashboard loaded and connected to backend.');
+    </script>
+</body>
+</html>

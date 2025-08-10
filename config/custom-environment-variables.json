@@ -1,0 +1,11 @@
+{
+  "azure": {
+    "speech": {
+      "key": "AZURE_SPEECH_KEY",
+      "region": "AZURE_SPEECH_REGION"
+    },
+    "openai": {
+      "key": "AZURE_OPENAI_KEY"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "teams-guidance-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/main-minimal.js",
+    "start:minimal": "node src/main-minimal.js", 
+    "start:web": "node src/main-web.js",
+    "start:stable": "node src/main-coaching.js",
+    "start:old": "node src/main.js",
+    "coach": "node src/main-minimal.js",
+    "coach:web": "node src/main-web.js",
+    "coach:teams": "node src/main-coaching.js --teams",
+    "test:mic": "node scripts/test-mic.js",
+    "test:remote": "node scripts/test-remote-audio.js",
+    "test:sync": "node scripts/test-sync.js",
+    "test:stt": "node scripts/test-stt.js",
+    "test:stt:connect": "node scripts/test-stt-connectivity.js",
+    "test:stt:rest": "node scripts/test-stt-rest.js",
+    "import:cookies": "node scripts/import-teams-cookies.js",
+    "diagnose:env": "node scripts/diagnose-env.js"
+  },
+  "dependencies": {
+    "chalk": "^5.5.0",
+    "config": "^3.3.9",
+    "dotenv": "^16.6.1",
+    "mic": "^2.1.1",
+    "microsoft-cognitiveservices-speech-sdk": "^1.33.0",
+    "openai": "^5.12.2",
+    "playwright": "^1.41.0"
+  },
+  "bin": {}
+}

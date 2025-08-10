@@ -1,0 +1,22 @@
+# Ignore Node.js modules and logs
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Ignore environment variables
+.env
+
+# Ignore persistent browser profile
+browser-profile/
+teams-cookies.json
+
+# macOS specific
+.DS_Store
+
+# Build output
+dist/
+build/
+
+# Test output
+coverage/
+*.wav
