@@ -26,7 +26,8 @@ async function main() {
 
   try {
     // Load configuration
-    const config = ConfigManager.load();
+    const configManager = new ConfigManager();
+    const config = configManager.get();
     console.log('✅ Configuration loaded');
 
     // Validate required API keys

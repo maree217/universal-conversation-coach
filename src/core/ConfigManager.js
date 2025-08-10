@@ -40,21 +40,17 @@ export class ConfigManager {
    * Validate required configuration
    */
   validateConfig() {
-    const required = ['AZURE_SPEECH_KEY', 'AZURE_SPEECH_REGION'];
-    const missing = required.filter(key => !this.config[key]);
-    
-    if (missing.length > 0) {
-      throw new Error(`Missing required environment variables: ${missing.join(', ')}\n` +
-        'Please check your .env file or environment variables.');
-    }
-
-    // Warn about optional but recommended settings
+    // For modern system, only OpenAI API key is required
     if (!this.config.OPENAI_API_KEY) {
-      console.warn('⚠️  OPENAI_API_KEY not set - coaching features will be disabled');
+      console.warn('⚠️  OPENAI_API_KEY not set - transcription and coaching will be disabled');
+      console.warn('   Please set your OpenAI API key in .env file');
+      this.config.COACHING_ENABLED = false;
     }
 
     console.log('✅ Configuration loaded successfully');
-    console.log(`   Azure Region: ${this.config.AZURE_SPEECH_REGION}`);
+    if (this.config.AZURE_SPEECH_REGION) {
+      console.log(`   Azure Region: ${this.config.AZURE_SPEECH_REGION}`);
+    }
     console.log(`   Speech Language: ${this.config.SPEECH_LANGUAGE}`);
     console.log(`   Coaching: ${this.config.COACHING_ENABLED ? '✅ Enabled' : '❌ Disabled'}`);
   }

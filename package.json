@@ -16,7 +16,7 @@
     "coach:web": "node src/main-web.js",
     "coach:teams": "node src/main-coaching.js --teams",
     "build:swift": "swift build -c release --package-path .",
-    "test:support": "node -e \"const app=new(await import('./src/core/CoreAudioTapsCapture.js')).CoreAudioTapsCapture();console.log(await app.isSupported())\"",
+    "test:support": "node scripts/test-core-audio-support.js",
     "test:mic": "node scripts/test-mic.js",
     "test:remote": "node scripts/test-remote-audio.js",
     "test:sync": "node scripts/test-sync.js",

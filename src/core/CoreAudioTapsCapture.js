@@ -185,6 +185,11 @@ export class CoreAudioTapsCapture extends EventEmitter {
       // Filter out progress messages, keep only errors
       if (!message.includes('🎤') && !message.includes('Press Ctrl+C')) {
         console.error('AudioTee:', message.trim());
+        
+        // If we see Swift compilation errors, this is a fallback scenario
+        if (message.includes('error:') || message.includes('failed to build')) {
+          console.log('⚠️  Swift compilation issues detected - will fall back to legacy capture');
+        }
       }
     });
 

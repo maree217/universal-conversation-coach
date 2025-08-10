@@ -170,7 +170,7 @@ export class ModernCoachingApp extends EventEmitter {
   /**
    * Simple speaker determination (could be enhanced)
    */
-  determineS(text) {
+  determineSpeaker(text) {
     // This is a simplified approach
     // In a real implementation, you might use:
     // - Voice recognition

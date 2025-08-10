@@ -1,7 +1,9 @@
 import OpenAI from 'openai';
+import { EventEmitter } from 'events';
 
-export class SimplifiedConversationCoach {
+export class SimplifiedConversationCoach extends EventEmitter {
   constructor(config) {
+    super();
     this.config = config;
     this.openai = new OpenAI({
       apiKey: config.OPENAI_API_KEY
@@ -13,6 +15,21 @@ export class SimplifiedConversationCoach {
     
     console.log('[SimplifiedConversationCoach] Initialized with API key:', 
                 config.OPENAI_API_KEY ? 'present' : 'missing');
+  }
+
+  /**
+   * Start the conversation coach
+   */
+  start() {
+    console.log('✅ Dynamic conversation coach loaded');
+    // Coach is always ready, no initialization needed
+  }
+
+  /**
+   * Stop the conversation coach
+   */
+  stop() {
+    // Nothing to clean up
   }
 
   /**
